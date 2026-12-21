@@ -1,16 +1,53 @@
-## Hi there 👋
+# Keiju Fukuda (福田 圭樹)
 
-<!--
-**dokushin/dokushin** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+広島大学 情報科学部 情報科学科 3年（2028年卒業予定）  
+大学で統計学・機械学習を学びながら、AIエンジニアリングの実装に取り組んでいます。
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Featured Repositories（公開リポジトリ）
+
+### 1. [smart-campus-dx](https://github.com/dokushin/smart-campus-dx)
+- **概要**：大学の空き教室「検索・予約」アプリの提案・発表資料（ServiceNowを活用したスマートキャンパスDX）
+- **背景**：ServiceNow Academic Program（2026年3月〜9月）最終課題の3日間ハッカソン（5人チーム）で進行役を担当。デモ内容・発表ともに満点評価を獲得。
+
+### 2. [GCI_final](https://github.com/dokushin/GCI_final)
+- **概要**：AI離職予測モデル（LightGBM）を用いた人材定着・採用最適化プログラムの提案
+- **背景**：東京大学 松尾・岩澤研究室「GCI（AI・データサイエンス基礎講座）2026 Summer」最終課題。
+
+### 3. [lecture-ai-engineering-2026](https://github.com/dokushin/lecture-ai-engineering-2026)
+- **概要**：東京大学 松尾・岩澤研究室「AIエンジニアリング実践講座 2026」の演習・課題実装リポジトリ（公式リポジトリよりFork）
+- **主な自作・検証内容**：
+  - **実装**：Human-in-the-Loop（承認付きツール）・前後ページ取得RAG・MCPサーバー公開（テスト28件全パス）・正規表現×集合判定による出典捏造検出ルール
+  - **インフラ・評価**：TerraformによるAWSチャットアプリ構築（36リソース）・LLM-as-a-Judge独自評価セット・MLflow品質ゲート
+  - **定量分析**：LoRA学習率比較、RAG方式別コスト比較（約1/27）、MCPツール増によるトークン増（715→11,249）、実チャットボットのエラー原因分類
+
+<details>
+<summary><strong>各回の実装・検証の詳細を見る（第1回〜第9回）</strong></summary>
+
+| 回 | テーマ / 技術 | 主な実装・検証内容と結果 |
+| :---: | :--- | :--- |
+| **第1回** | LLM呼び出し<br>（Gemini API） | ・`app/ask.py` を改修し入出力トークン数を表示<br>・講座固有の質問を2モデル×3回で比較し、全6回不正解（上位モデルほど言い切りながら誤答する傾向を確認） |
+| **第2回** | LoRAファインチューニング<br>（Qwen3.5-0.8B） | ・JSON形式出力を学習し、形式順守率 `0.095 → 1.000`・正答率 `0 → 0.905` に改善<br>・学習率を `2e-4 → 2e-3` に上げると正答率が `0.714` に低下・過適合することを確認し、FTは形式調整向き・知識注入不向きと考察 |
+| **第3回** | AIエージェント<br>（Pydantic AI） | ・確認問題生成ツール `make_quiz` を追加<br>・ファイル保存前に `[y/N]` で人の承認を求めるツール（Human-in-the-Loop）を実装。拒否時も停止せずモデルへ伝達する設計にした |
+| **第4回** | 自動採点<br>（LLM-as-a-Judge） | ・`rubric.md` を改善し判定不能を `1件 → 0件` に解消<br>・独自評価セット10件（通常4・例外6）を作成して人手判定との一致率を比較し、「形式チェックはコード、意味判断はLLM」の切り分けを整理 |
+| **第5回** | RAG<br>（検索拡張生成） | ・4方式（全文・ベクトル・Tree・Graph）を比較し、ベクトル検索が全文の約1/27のコストであることを測定<br>・ヒット前後1ページも返す `search_with_neighbors` とテストを実装。文脈補完の効果と、無関係ヒット時にトークンが約2.3倍増えるトレードオフを測定 |
+| **第6回** | MCP<br>（外部ツール公開） | ・MCPサーバーを段階的に追加し、ツール数増加で入力トークンが `715 → 11,249` に増加することを確認<br>・`make_quiz` をMCPサーバーとして公開し、存在しない回指定時に有効一覧を返すよう改善（テスト28件すべてパス） |
+| **第7回** | AWSデプロイ<br>（Terraform） | ・Lambda / API Gateway / Cognito / CloudFront / Bedrock を用いたチャットアプリを構築（36リソース）<br>・動作ログ・認証境界（未ログイン時401）・構成対応を整理し、月2万回利用時の月額費用を約 $1.38 と試算 |
+| **第8回** | 品質ゲート<br>（MLflow） | ・指示文1行削除による不合格をrun比較から原因特定<br>・回答中の「第N回・PDF p.N」が実検索結果に含まれるかを正規表現と集合の包含判定で検証するルールを追加し、出典の捏造検出を実現 |
+| **第9回** | チャットボット改善<br>（open-quri） | ・システムプロンプト変更前後の3回比較で、資料外回答への注記動作を確認しつつ、正答可否が検索ツール選択に大きく依存することを特定<br>・12問を評価（○5・△6・×1）し、失敗7件の原因がすべて検索段階にあると分類 |
+
+</details>
+
+---
+
+## Skills
+- **Main**：Python
+- **Tools / Learning**：Git, Docker（学習中）
+- **Coursework**：C, Java, SQL
+
+## Programs & Internships
+- **2026.10 – Present**：東京大学 松尾・岩澤研究室「AIエンジニアリング実践講座」受講中
+- **2026.09**：アオラナウ株式会社 5daysインターンシップ参加（ServiceNow SDK・Claude Codeを用いたATF自動テスト実装の非IT部門向けハンズオン企画・実施）
+- **2026.03 – 2026.09**：ServiceNow Academic Program 参加
+- **2026 Summer**：東京大学 松尾・岩澤研究室「GCI（AI・データサイエンス基礎講座）」修了
