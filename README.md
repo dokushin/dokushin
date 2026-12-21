@@ -9,7 +9,7 @@
 
 ### 1. [smart-campus-dx](https://github.com/dokushin/smart-campus-dx)
 - **概要**：大学の空き教室「検索・予約」アプリの提案・発表資料（ServiceNowを活用したスマートキャンパスDX）
-- **背景**：ServiceNow Academic Program（2026年3月〜9月）最終課題の3日間ハッカソン（5人チーム）で進行役を担当。デモ内容・発表ともに満点評価を獲得。
+- **背景**：ServiceNow Academic Program（2026年3月〜9月）最終課題の3日間ハッカソン（5人チーム）で進行役を担当。デモ内容・発表ともに高い評価を獲得。
 
 ### 2. [GCI_final](https://github.com/dokushin/GCI_final)
 - **概要**：AI離職予測モデル（LightGBM）を用いた人材定着・採用最適化プログラムの提案
